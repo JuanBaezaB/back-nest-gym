@@ -1,10 +1,11 @@
 import { Module } from '@nestjs/common';
-import { UsersModule } from './modules/users/users.module';
-import { AuthModule } from './modules/auth/auth.module';
-import { SharedModule } from './shared/shared.module';
 import { CommonModule } from './common/common.module';
+import { AuthModule } from './modules/auth/auth.module';
+import { CatalogModule } from './modules/catalog/catalog.module';
+import { UsersModule } from './modules/users/users.module';
+import { SharedModule } from './shared/shared.module';
 
 @Module({
-  imports: [CommonModule, SharedModule, UsersModule, AuthModule],
+  imports: [CatalogModule, CommonModule, SharedModule, UsersModule, AuthModule],
 })
 export class AppModule {}
