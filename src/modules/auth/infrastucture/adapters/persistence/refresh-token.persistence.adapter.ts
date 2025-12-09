@@ -7,9 +7,7 @@ import { RefreshTokenMapper } from '../mappers/refresh-token.mapper';
 import { RefreshTokenMikroOrmEntity } from './refresh-token.mikroorm.entity';
 
 @Injectable()
-export class RefreshTokenPersistenceAdapter
-  implements RefreshTokenRepositoryPort
-{
+export class RefreshTokenPersistenceAdapter implements RefreshTokenRepositoryPort {
   constructor(
     @InjectRepository(RefreshTokenMikroOrmEntity)
     private readonly refreshTokenRepo: EntityRepository<RefreshTokenMikroOrmEntity>,

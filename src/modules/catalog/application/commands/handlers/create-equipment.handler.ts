@@ -7,9 +7,7 @@ import { EquipmentRepositoryPort } from '../../ports/out/equipment.repository.po
 import { CreateEquipmentCommand } from '../impl/create-equipment.command';
 
 @CommandHandler(CreateEquipmentCommand)
-export class CreateEquipmentHandler
-  implements ICommandHandler<CreateEquipmentCommand>
-{
+export class CreateEquipmentHandler implements ICommandHandler<CreateEquipmentCommand> {
   constructor(
     @Inject(EquipmentRepositoryPort)
     private readonly repository: EquipmentRepositoryPort,

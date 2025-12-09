@@ -14,9 +14,7 @@ import { CredentialRepositoryPort } from '../../ports/out/credential.repository.
 import { RegisterUserCommand } from '../impl/register-user.command';
 
 @CommandHandler(RegisterUserCommand)
-export class RegisterUserHandler
-  implements ICommandHandler<RegisterUserCommand>
-{
+export class RegisterUserHandler implements ICommandHandler<RegisterUserCommand> {
   constructor(
     private readonly commandBus: CommandBus,
     @Inject(CredentialRepositoryPort)

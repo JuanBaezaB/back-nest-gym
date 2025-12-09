@@ -13,7 +13,9 @@ import { ExerciseMikroOrmEntity } from './infrastructure/adapters/persistence/ex
 import { ExercisePersistenceAdapter } from './infrastructure/adapters/persistence/exercise.persistence.adapter';
 import { MuscleGroupMikroOrmEntity } from './infrastructure/adapters/persistence/muscle-group.mikroorm.entity';
 import { MuscleGroupPersistenceAdapter } from './infrastructure/adapters/persistence/muscle-group.persistence.adapter';
-import { CatalogController } from './presentation/controllers/catalog.controller';
+import { EquipmentController } from './presentation/controllers/equipment.controller';
+import { ExerciseController } from './presentation/controllers/exercise.controller';
+import { MuscleGroupController } from './presentation/controllers/muscle-group.controller';
 
 const RepositoryProviders = [
   {
@@ -40,7 +42,7 @@ const RepositoryProviders = [
       ExerciseMuscleFocusMikroOrmEntity,
     ]),
   ],
-  controllers: [CatalogController],
+  controllers: [EquipmentController, MuscleGroupController, ExerciseController],
   providers: [...CommandHandlers, ...QueryHandlers, ...RepositoryProviders],
 })
 export class CatalogModule {}

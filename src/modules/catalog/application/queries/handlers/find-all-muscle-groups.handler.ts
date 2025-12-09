@@ -5,9 +5,7 @@ import { MuscleGroupRepositoryPort } from '../../ports/out/muscle-group.reposito
 import { FindAllMuscleGroupsQuery } from '../impl/find-all-muscle-groups.query';
 
 @QueryHandler(FindAllMuscleGroupsQuery)
-export class FindAllMuscleGroupsHandler
-  implements IQueryHandler<FindAllMuscleGroupsQuery>
-{
+export class FindAllMuscleGroupsHandler implements IQueryHandler<FindAllMuscleGroupsQuery> {
   constructor(
     @Inject(MuscleGroupRepositoryPort)
     private readonly repository: MuscleGroupRepositoryPort,

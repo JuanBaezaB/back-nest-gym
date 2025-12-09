@@ -5,9 +5,7 @@ import { ExerciseRepositoryPort } from '../../ports/out/exercise.repository.port
 import { FindAllExercisesQuery } from '../impl/find-all-exercises.query';
 
 @QueryHandler(FindAllExercisesQuery)
-export class FindAllExercisesHandler
-  implements IQueryHandler<FindAllExercisesQuery>
-{
+export class FindAllExercisesHandler implements IQueryHandler<FindAllExercisesQuery> {
   constructor(
     @Inject(ExerciseRepositoryPort)
     private readonly repository: ExerciseRepositoryPort,

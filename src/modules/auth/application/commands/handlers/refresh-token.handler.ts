@@ -13,9 +13,7 @@ import { TokenPort } from '../../ports/out/token.port';
 import { RefreshTokenCommand } from '../impl/refresh-token.command';
 
 @CommandHandler(RefreshTokenCommand)
-export class RefreshTokenHandler
-  implements ICommandHandler<RefreshTokenCommand>
-{
+export class RefreshTokenHandler implements ICommandHandler<RefreshTokenCommand> {
   constructor(
     @Inject(RefreshTokenRepositoryPort)
     private readonly refreshTokenRepo: RefreshTokenRepositoryPort,

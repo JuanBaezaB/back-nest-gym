@@ -15,9 +15,7 @@ import { MuscleGroupRepositoryPort } from '../../ports/out/muscle-group.reposito
 import { CreateExerciseCommand } from '../impl/create-exercise.command';
 
 @CommandHandler(CreateExerciseCommand)
-export class CreateExerciseHandler
-  implements ICommandHandler<CreateExerciseCommand>
-{
+export class CreateExerciseHandler implements ICommandHandler<CreateExerciseCommand> {
   constructor(
     @Inject(ExerciseRepositoryPort)
     private readonly exerciseRepo: ExerciseRepositoryPort,

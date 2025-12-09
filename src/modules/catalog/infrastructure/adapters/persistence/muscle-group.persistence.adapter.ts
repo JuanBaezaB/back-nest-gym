@@ -7,9 +7,7 @@ import { MuscleGroupMapper } from '../mappers/muscle-group.mapper';
 import { MuscleGroupMikroOrmEntity } from './muscle-group.mikroorm.entity';
 
 @Injectable()
-export class MuscleGroupPersistenceAdapter
-  implements MuscleGroupRepositoryPort
-{
+export class MuscleGroupPersistenceAdapter implements MuscleGroupRepositoryPort {
   constructor(
     @InjectRepository(MuscleGroupMikroOrmEntity)
     private readonly repository: EntityRepository<MuscleGroupMikroOrmEntity>,
@@ -32,5 +30,26 @@ export class MuscleGroupPersistenceAdapter
     return ormEntities.map((ormEntity) =>
       MuscleGroupMapper.toDomain(ormEntity),
     );
+  }
+
+  async update(
+    id: string,
+    muscleGroup: Partial<MuscleGroup>,
+  ): Promise<MuscleGroup | null> {
+    const ormEntity = await this.repository.findOne({ id });
+    if (!ormEntity) return null;
+
+    const partial = MuscleGroupMapper.toPersistence(muscleGroup);
+
+    this.em.assign(ormEntity, partial);
+
+    return MuscleGroupMapper.toDomain(ormEntity);
+  }
+
+  async deleteById(id: string): Promise<boolean> {
+    const affected = await this.em.nativeDelete(MuscleGroupMikroOrmEntity, {
+      id,
+    });
+    return affected > 0;
   }
 }

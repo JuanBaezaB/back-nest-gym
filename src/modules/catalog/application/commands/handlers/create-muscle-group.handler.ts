@@ -7,9 +7,7 @@ import { MuscleGroupRepositoryPort } from '../../ports/out/muscle-group.reposito
 import { CreateMuscleGroupCommand } from '../impl/create-muscle-group.command';
 
 @CommandHandler(CreateMuscleGroupCommand)
-export class CreateMuscleGroupHandler
-  implements ICommandHandler<CreateMuscleGroupCommand>
-{
+export class CreateMuscleGroupHandler implements ICommandHandler<CreateMuscleGroupCommand> {
   constructor(
     @Inject(MuscleGroupRepositoryPort)
     private readonly repository: MuscleGroupRepositoryPort,

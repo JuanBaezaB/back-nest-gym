@@ -5,9 +5,7 @@ import { UserRepositoryPort } from '../../ports/out/user.repository.port';
 import { UserRegisteredEvent } from '../impl/user-registered.event';
 
 @EventsHandler(UserRegisteredEvent)
-export class UserRegisteredHandler
-  implements IEventHandler<UserRegisteredEvent>
-{
+export class UserRegisteredHandler implements IEventHandler<UserRegisteredEvent> {
   constructor(
     @Inject(UserRepositoryPort)
     private readonly userRepository: UserRepositoryPort,

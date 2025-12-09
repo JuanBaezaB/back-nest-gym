@@ -5,9 +5,7 @@ import { EquipmentRepositoryPort } from '../../ports/out/equipment.repository.po
 import { FindAllEquipmentQuery } from '../impl/find-all-equipment.query';
 
 @QueryHandler(FindAllEquipmentQuery)
-export class FindAllEquipmentHandler
-  implements IQueryHandler<FindAllEquipmentQuery>
-{
+export class FindAllEquipmentHandler implements IQueryHandler<FindAllEquipmentQuery> {
   constructor(
     @Inject(EquipmentRepositoryPort)
     private readonly repository: EquipmentRepositoryPort,
