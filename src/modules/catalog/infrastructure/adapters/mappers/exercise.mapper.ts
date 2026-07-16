@@ -34,9 +34,7 @@ export class ExerciseMapper {
   // Nota: toPersistence es complejo aquí.
   // El Handler se encargará de crear las entidades ORM por separado
   // y el UoW las persistirá.
-  public static toPersistence(
-    domainEntity: Partial<Exercise>,
-  ): ExerciseMikroOrmEntity {
+  public static toPersistence(domainEntity: Exercise): ExerciseMikroOrmEntity {
     const ormEntity = new ExerciseMikroOrmEntity();
     if (domainEntity.id) ormEntity.id = domainEntity.id;
     if (domainEntity.name) ormEntity.name = domainEntity.name;

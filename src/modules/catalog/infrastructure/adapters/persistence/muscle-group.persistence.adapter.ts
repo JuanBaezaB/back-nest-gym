@@ -17,7 +17,7 @@ export class MuscleGroupPersistenceAdapter implements MuscleGroupRepositoryPort 
   save(muscleGroup: MuscleGroup): MuscleGroup {
     const ormEntity = MuscleGroupMapper.toPersistence(muscleGroup);
     this.em.persist(ormEntity);
-    return MuscleGroupMapper.toDomain(ormEntity);
+    return muscleGroup;
   }
 
   async findOneById(id: string): Promise<MuscleGroup | null> {
